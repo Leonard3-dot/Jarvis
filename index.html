@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LOUIS // CORE</title>
 <meta name="theme-color" content="#050b1f"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -170,6 +170,7 @@ nav button.a{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(-
 .bio .st{font-size:12px;letter-spacing:2px;color:var(--mu);min-height:16px}.bio .st.ok{color:var(--gl)}.bio .st.ko{color:#fff}
 .bio .pg{width:220px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ac) 18%,transparent);overflow:hidden}.bio .pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width .3s}
 @media(prefers-reduced-motion:reduce){*,::after{animation-duration:.01s!important;transition-duration:.01s!important}}
+#lgq,#lgp{display:none!important}
 </style><style id="noflick">
 /* anti-clignotement : pas de re-animation (flou + fondu) sur les cartes déplacées par les scripts */
 #z9pp,#lgp,#z10lx,#fcz{animation:none!important;filter:none!important}
@@ -274,7 +275,7 @@ $("im").onclick=()=>{try{S=Object.assign({},D,JSON.parse($("io").value));sv();dr
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.s").forEach(x=>x.classList.remove("a"));b.classList.add("a");$("s"+b.dataset.t).classList.add("a")});
 /* Voix */
 const VS={robot:{p:.25,r:.92,j:.12,ch:3},systeme:{p:.55,r:.98,j:.05,ch:99},naturelle:{p:1,r:1.02,j:0,ch:99}};
-const VRX=()=>S.ui&&S.ui.lang==="en"?/^en/i:/^fr/i;
+const VRX=()=>/^en/i;
 function pick(){const v=speechSynthesis.getVoices().filter(x=>VRX().test(x.lang));return v.find(x=>x.name===S.vn)||v.find(x=>/male|homme|thomas|paul|henri/i.test(x.name))||v[0]}
 function stt(t){const e=$("st");if(e)e.textContent="● "+t}
 function say(t){if(!$("vo").checked||!window.speechSynthesis)return;try{speechSynthesis.cancel();t=t.replace(/[*_#]/g,"").slice(0,700);const st=VS[S.vs||"robot"],w=t.split(/\s+/),parts=[];for(let i=0;i<w.length;i+=st.ch)parts.push(w.slice(i,i+st.ch).join(" "));
@@ -2392,7 +2393,7 @@ RX.push([/^Bonjour, /,"Good morning, "],[/^Bon après-midi, /,"Good afternoon, "
 
 let tm=new WeakMap(),obs=null,busy=0;
 try{if(!(S.ui&&S.ui.lang)){const dl=localStorage.getItem("louis_lang");if(dl==="en"||dl==="fr"){S.ui=S.ui||{};S.ui.lang=dl;S.ui.en=dl==="en"?1:0;sv()}}}catch(e){}
-const lang=()=>(S.ui&&S.ui.lang==="en")?"en":"fr";
+const lang=()=>{if(S.ui&&S.ui.lang!=="en"){S.ui.lang="en";S.ui.en=1}return"en"};
 window.LGL=()=>lang()==="en"?"en-GB":"fr-FR";
 function tr(s){return tr0(s).replace(/\bMonsieur\b/g,"Sir").replace(/\bMr\.? (?=[A-ZÉ])/g,"Sir ")}
 function tr0(s){if(D[s]!==undefined)return D[s];const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(m&&m[2]!==s){const t=tr(m[2]);return t===m[2]?s:m[1]+t+m[3]}
@@ -2423,7 +2424,7 @@ for(const k of["alert","confirm","prompt"]){const f=window[k];window[k]=function
 /* voix : en anglais, tout ce qui est prononcé passe en voix anglaise (texte traduit) */
 {const ss=window.speechSynthesis;if(ss){const _s=ss.speak.bind(ss),FEM=/female|woman|zira|samantha|susan|hazel|karen|moira|tessa|victoria|serena|kate|fiona|catherine|jenny|aria|sonia|libby|emma|ava|allison|joanna|salli|kendra|kimberly|ivy|amy|nicole|olivia|sara|siri/i,MAL=/(^|[^a-z])male|daniel|james|david|mark|george|guy|alex|fred|ryan|thomas|oliver|arthur|brian|eric|matthew|joey|justin|russell|geraint|gordon|rishi|aaron|liam|noah|-x-(iom|iol|tpd|rjs|gbd|gbb)\b/i,
   en=()=>{const all=ss.getVoices().filter(x=>/^en/i.test(x.lang)),id=x=>x.name+" "+(x.voiceURI||""),ml=all.filter(x=>MAL.test(id(x))&&!FEM.test(id(x))),ok=all.filter(x=>!FEM.test(id(x)));return ml.find(x=>/^en-(GB|US)/i.test(x.lang))||ml[0]||ok.find(x=>/^en-(GB|US)/i.test(x.lang))||ok[0]||all[0]};
- ss.speak=function(u){if(lang()==="en"){u.text=tr(u.text);if(/[àâäçéèêëîïôöùûüœ]|\b(le|la|les|des|une|tu|ton|ta|tes|est|pour|dans|avec|pas|vous|je|sans|du|et|ou|que|qui|mon|mes|nous|au|aux|sur|très|comme|connue)\b/i.test(u.text))return;u.lang="en-US";const v=en();u.voice=v||null;if(v)u.lang=v.lang;u.pitch=Math.min(u.pitch||1,.82)}return _s(u)}}}
+ ss.speak=function(u){if(lang()==="en"){u.text=tr(u.text);u.lang="en-US";const v=en();u.voice=v||null;if(v)u.lang=v.lang;u.pitch=Math.min(u.pitch||1,.82)}return _s(u)}}}
 if(lang()==="en")setTimeout(apply,0);
 })();
 </script>
